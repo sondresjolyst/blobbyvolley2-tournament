@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/sondresjolyst/blobbyvolley2-tournament/compare/v0.4.0...v0.4.1) (2026-12-06)
+
+
+### Dependencies
+
+* **docker:** update debian from a72b443 to 8aa5a7b ([1f24358](https://github.com/sondresjolyst/blobbyvolley2-tournament/commit/1f243587efea73cd5dd0621e3a503e116044dd3a))
+
 ## [0.4.0](https://github.com/sondresjolyst/blobbyvolley2-tournament/compare/v0.3.0...v0.4.0) (2026-11-15)
 
 
