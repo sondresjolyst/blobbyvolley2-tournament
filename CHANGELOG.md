@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.5.0](https://github.com/sondresjolyst/blobbyvolley2-tournament/compare/v0.4.1...v0.5.0) (2026-12-20)
+
+
+### ⚠ BREAKING CHANGES
+
+* **packages:** drop the intel mac build ([#115](https://github.com/sondresjolyst/blobbyvolley2-tournament/issues/115))
+
+### Continuous Integration
+
+* **packages:** drop the intel mac build ([#115](https://github.com/sondresjolyst/blobbyvolley2-tournament/issues/115)) ([cb66fdb](https://github.com/sondresjolyst/blobbyvolley2-tournament/commit/cb66fdb594116c06a459c5f395663b4365cafa7f))
+
 ## [0.4.1](https://github.com/sondresjolyst/blobbyvolley2-tournament/compare/v0.4.0...v0.4.1) (2026-12-06)
 
 
