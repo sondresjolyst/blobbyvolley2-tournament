@@ -17,5 +17,14 @@
       "matchCurrentValue": "24.04",
       "enabled": false
     }
+  ],
+  "customManagers": [
+    {
+      "description": "Track the Debian image that the package workflow passes to docker run",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": ["^\\s+(?<depName>[a-z0-9][a-z0-9./-]*):(?<currentValue>[A-Za-z0-9._-]+)@(?<currentDigest>sha256:[a-f0-9]{64})\\s*\\\\?$"],
+      "datasourceTemplate": "docker"
+    }
   ]
 }
