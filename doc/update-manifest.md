@@ -35,7 +35,7 @@ The signing job hashes the packages that the same workflow run built, which it g
 - `tag` is the release tag.
 - `released` is the time the release was published, in UTC, ISO 8601.
 - `platforms` lists only the packages that are attached to the release. A platform whose build failed is missing.
-- `name` is one of `windows-x64`, `macos-arm64`, `macos-x64` and `linux-x64`.
+- `name` is one of `windows-x64`, `macos-arm64` and `linux-x64`. Releases up to 0.4.1 also list `macos-x64`, the last packages for Intel Macs.
 - `url` is the download link for that release. It always starts with `https://github.com/sondresjolyst/blobbyvolley2-tournament/releases/download/`.
 - `size` is the file size in bytes.
 - `sha256` is the SHA-256 of the file, as 64 lowercase hex digits.

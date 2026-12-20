@@ -41,7 +41,7 @@ fi
 
 # Platform name and file suffix, in the order they appear in the manifest.
 : > "$work/platforms.jsonl"
-for entry in windows-x64:zip macos-arm64:zip macos-x64:zip linux-x64:tar.gz; do
+for entry in windows-x64:zip macos-arm64:zip linux-x64:tar.gz; do
 	platform=${entry%%:*}
 	file="blobbyvolley2-tournament-$version-$platform.${entry#*:}"
 	listed_size=$(jq -r --arg name "$file" '.assets[] | select(.name == $name) | .size' "$work/release.json")
