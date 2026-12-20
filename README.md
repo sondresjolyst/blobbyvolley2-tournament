@@ -10,7 +10,7 @@ This repository is a fork of [danielknobe/blobbyvolley2](https://github.com/dani
 This fork is named Blobby Volley 2 Tournament where it is installed, so it can sit next to the original Blobby Volley 2. It keeps its settings in its own user folder, so settings from the original game are not shared. The user folder is `%APPDATA%\sjolyst-innovation\blobbyvolley2-tournament` on Windows, `~/Library/Application Support/blobbyvolley2-tournament` on macOS and `~/.local/share/blobbyvolley2-tournament` on Linux.
 
 ### System requirements
-Windows, Linux or macOS
+Windows, Linux or macOS on Apple Silicon
 
 ### Sponsor board
 The game can show a scrolling LED board with sponsor logos behind the net during a match. It shows when "show sponsors" is on in the graphic options and at least one logo is found. The option is on by default. The game ships no logos.
@@ -241,7 +241,7 @@ The zip also holds `COPYING`, this README, the start script of the tournament se
 Test builds: every pull request uploads a Windows package as an artifact named `blobbyvolley2-tournament-<short sha>-windows-x64`. Open the workflow run on the Actions page of the fork and download the artifact. These builds are not releases.
 
 ### Download for macOS
-Download `blobbyvolley2-tournament-<version>-macos-arm64.zip` from the [latest release](https://github.com/sondresjolyst/blobbyvolley2-tournament/releases/latest) for a Mac with Apple Silicon (M1 or newer). For a Mac with an Intel processor, take `blobbyvolley2-tournament-<version>-macos-x64.zip`. Double-click the zip to unpack it.
+Download `blobbyvolley2-tournament-<version>-macos-arm64.zip` from the [latest release](https://github.com/sondresjolyst/blobbyvolley2-tournament/releases/latest) for a Mac with Apple Silicon (M1 or newer). There is no package for a Mac with an Intel processor. Double-click the zip to unpack it.
 
 The app is signed ad hoc and not notarized by Apple, so macOS blocks the first start. Pick one of these ways once:
 - Right-click `Blobby Volley 2 Tournament.app`, choose Open and confirm with Open. If no Open button is shown, open System Settings, go to Privacy & Security and click Open Anyway.
@@ -281,7 +281,7 @@ cd app-<version>
 To let a click on a join link open this copy of the game, run `sh register-join-links.sh "$PWD/blobby"` once in the folder. See [Join links](#join-links).
 The package also holds `COPYING`, this README and the copyright files of the bundled libraries in `licenses`.
 
-Test builds: every pull request also uploads a macOS package for each processor and a Linux package. They are artifacts named `blobbyvolley2-tournament-<short sha>-macos-arm64`, `blobbyvolley2-tournament-<short sha>-macos-x64` and `blobbyvolley2-tournament-<short sha>-linux-x64`. Each artifact holds the zip or tar.gz, so unpack the download once more. These builds are not releases.
+Test builds: every pull request also uploads a macOS package and a Linux package. They are artifacts named `blobbyvolley2-tournament-<short sha>-macos-arm64` and `blobbyvolley2-tournament-<short sha>-linux-x64`. Each artifact holds the zip or tar.gz, so unpack the download once more. These builds are not releases.
 
 ### Build under Windows with Visual Studio and vcpkg
 1. Install Visual Studio with the **Desktop development with C++** workload.

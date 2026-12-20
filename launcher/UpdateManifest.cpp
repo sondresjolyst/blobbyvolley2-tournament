@@ -372,7 +372,7 @@ UpdateFileError verifyManifest(const std::string& json, const std::string& signa
 
 bool packageFormatOf(const std::string& platform, PackageFormat& format)
 {
-	if (platform == "windows-x64" || platform == "macos-arm64" || platform == "macos-x64")
+	if (platform == "windows-x64" || platform == "macos-arm64")
 	{
 		format = PackageFormat::ZIP;
 		return true;
@@ -438,8 +438,6 @@ std::string currentPlatform()
 	return "linux-x64";
 #elif defined(__APPLE__) && defined(__aarch64__)
 	return "macos-arm64";
-#elif defined(__APPLE__) && defined(__x86_64__)
-	return "macos-x64";
 #else
 	return std::string();
 #endif

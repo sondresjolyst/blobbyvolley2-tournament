@@ -11,10 +11,10 @@ on:
   workflow_dispatch:
     inputs:
       platforms:
-        description: "Platforms to build, comma separated: windows, linux, macos-arm64, macos-x64"
+        description: "Platforms to build, comma separated: windows, linux, macos-arm64"
         type: string
         required: false
-        default: "windows,linux,macos-arm64,macos-x64"
+        default: "windows,linux,macos-arm64"
   workflow_call:
     inputs:
       version:
@@ -27,10 +27,10 @@ on:
         required: false
         default: ""
       platforms:
-        description: "Platforms to build, comma separated: windows, linux, macos-arm64, macos-x64"
+        description: "Platforms to build, comma separated: windows, linux, macos-arm64"
         type: string
         required: false
-        default: "windows,linux,macos-arm64,macos-x64"
+        default: "windows,linux,macos-arm64"
 
 # github.workflow is the caller's name in a called run, so the prefix keeps
 # this group apart from the caller's group.
@@ -301,7 +301,7 @@ jobs:
   macos:
     name: macOS (${{ matrix.arch }})
     # The release-please PR only changes version files, so it leaves the few macOS runners to the release.
-    if: ${{ !startsWith(github.head_ref, 'release-please--') && (github.event_name == 'pull_request' || contains(inputs.platforms, 'macos-')) }}
+    if: ${{ !startsWith(github.head_ref, 'release-please--') && (github.event_name == 'pull_request' || contains(inputs.platforms, 'macos-arm64')) }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     permissions:
@@ -310,7 +310,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON((github.event_name == 'pull_request' || (contains(inputs.platforms, 'macos-arm64') && contains(inputs.platforms, 'macos-x64'))) && '[{"arch":"arm64","os":"macos-latest"},{"arch":"x64","os":"macos-26-intel"}]' || contains(inputs.platforms, 'macos-arm64') && '[{"arch":"arm64","os":"macos-latest"}]' || '[{"arch":"x64","os":"macos-26-intel"}]') }}
+        include:
+          - arch: arm64
+            os: macos-latest
 
     steps:
       - name: Install dependencies
@@ -385,7 +387,7 @@ jobs:
           path: out/${{ steps.name.outputs.package }}.zip
           if-no-files-found: error
 
-  # Attaches the zips of the macOS builds that passed, so one failed processor does not hold back the other.
+  # Attaches the macOS zip to the release.
   macos-release:
     name: Attach macOS to release
     needs: macos
