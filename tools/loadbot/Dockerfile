@@ -1,6 +1,6 @@
 # Container image for the headless load test client. Build it from the root of the repository:
 #   docker build -f tools/loadbot/Dockerfile -t blobby-loadbot .
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS build
+FROM debian:13.8-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747 AS build
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -25,7 +25,7 @@ COPY tools/loadbot/*.cpp tools/loadbot/*.h ./tools/loadbot/
 RUN cmake -S . -B /build -DCMAKE_BUILD_TYPE=Release -DBLOBBY_SITE_SYNC=OFF -DBLOBBY_LAUNCHER=OFF -DBUILD_LOADBOT=ON \
     && cmake --build /build --parallel --target blobby-loadbot
 
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+FROM debian:13.8-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747
 
 ARG BLOBBY_VERSION=dev
 LABEL org.opencontainers.image.title="blobby-loadbot" \
