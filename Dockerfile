@@ -1,5 +1,5 @@
 # Container image for the Blobby Volley 2 dedicated server.
-FROM debian:13.8-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747 AS build
+FROM debian:13.8-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS build
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -25,7 +25,7 @@ COPY launcher ./launcher
 RUN cmake -S . -B /build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local -DBLOBBY_SITE_SYNC=ON -DBLOBBY_LAUNCHER=OFF \
     && cmake --build /build --parallel --target blobby-server rules_zip scripts_zip
 
-FROM debian:13.8-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747
+FROM debian:13.8-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 
 # The release workflow passes the release version, such as 0.1.0. Builds of main pass dev.
 ARG BLOBBY_VERSION=dev
