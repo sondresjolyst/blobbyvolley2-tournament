@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.5.1](https://github.com/sondresjolyst/blobbyvolley2-tournament/compare/v0.5.0...v0.5.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **packages:** bundle SDL3.dll when SDL2 comes from sdl2-compat ([#120](https://github.com/sondresjolyst/blobbyvolley2-tournament/issues/120)) ([d5b8766](https://github.com/sondresjolyst/blobbyvolley2-tournament/commit/d5b8766659397f5f2d5575b468d00b04b611c902))
+
+
+### Dependencies
+
+* **docker:** update debian from 353279d to faa19aa ([5167c3d](https://github.com/sondresjolyst/blobbyvolley2-tournament/commit/5167c3d3633735367705b58099f79f4228b53d72))
+
 ## [0.5.0](https://github.com/sondresjolyst/blobbyvolley2-tournament/compare/v0.4.1...v0.5.0) (2026-12-20)
 
 
