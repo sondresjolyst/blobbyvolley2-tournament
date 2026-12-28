@@ -55,7 +55,7 @@ bundle() {
 		[ -f "$sdl3" ] || { echo "sdl2-compat is installed but $sdl3 is missing" >&2; exit 1; }
 		echo "$sdl3" >> "$dir/.dlls"
 		ldd "$sdl3" > "$dir/.ldd" || { echo "ldd failed for $sdl3" >&2; exit 1; }
-			sed -n 's/^.*=> \(.*\/ucrt64\/bin\/[^ ]*\.[dD][lL][lL]\) .*$/\1/p' "$dir/.ldd" >> "$dir/.dlls"
+		sed -n 's/^.*=> \(.*\/ucrt64\/bin\/[^ ]*\.[dD][lL][lL]\) .*$/\1/p' "$dir/.ldd" >> "$dir/.dlls"
 	fi
 	sort -u "$dir/.dlls" > "$dir/.dlls.sorted"
 	while read -r dll; do
