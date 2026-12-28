@@ -48,6 +48,15 @@ bundle() {
 		ldd "$dir/$exe" > "$dir/.ldd" || { echo "ldd failed for $exe" >&2; exit 1; }
 		sed -n 's/^.*=> \(.*\/ucrt64\/bin\/[^ ]*\.[dD][lL][lL]\) .*$/\1/p' "$dir/.ldd" >> "$dir/.dlls"
 	done
+	# The SDL2.dll of sdl2-compat loads SDL3.dll at run time, so ldd does not list it.
+	sdl2=$(grep -i '/SDL2\.dll$' "$dir/.dlls" | head -n 1 || true)
+	if [ -n "$sdl2" ] && pacman -Qqo "$sdl2" | grep -q -- '-sdl2-compat$'; then
+		sdl3="$(dirname "$sdl2")/SDL3.dll"
+		[ -f "$sdl3" ] || { echo "sdl2-compat is installed but $sdl3 is missing" >&2; exit 1; }
+		echo "$sdl3" >> "$dir/.dlls"
+		ldd "$sdl3" > "$dir/.ldd" || { echo "ldd failed for $sdl3" >&2; exit 1; }
+		sed -n 's/^.*=> \(.*\/ucrt64\/bin\/[^ ]*\.[dD][lL][lL]\) .*$/\1/p' "$dir/.ldd" >> "$dir/.dlls"
+	fi
 	sort -u "$dir/.dlls" > "$dir/.dlls.sorted"
 	while read -r dll; do
 		echo "bundling $dll into $dir"
